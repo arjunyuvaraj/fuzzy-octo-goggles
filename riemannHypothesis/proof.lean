@@ -1,2 +1,0 @@
-def riemannHypothesis : Bool :=
-    sorry
