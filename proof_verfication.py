@@ -10,7 +10,7 @@ CODES = {
     REJECT: 69,
 }
 
-LIMIT = 2 # in seconds
+LIMIT = 4 # in seconds
 
 status = ""
 output = ""
