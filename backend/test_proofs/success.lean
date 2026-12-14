@@ -13,3 +13,5 @@ theorem distribution (x y z : Prop) : (x ∧ (y ∨ z)) ↔ ((x ∧ y) ∨ (x �
     rcases h with ⟨hx, hy⟩ | ⟨hx, hz⟩
     exact ⟨hx, Or.inl hy⟩
     exact ⟨hx, Or.inr hz⟩
+
+
