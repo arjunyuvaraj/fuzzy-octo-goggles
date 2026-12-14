@@ -2,7 +2,7 @@ from database.database import conn
 
 # TODO: import Entry INSIDE the methods that need it (entry, __init__ check),
 #       not up here, or Entry <-> Proof will import each other in a circle.
-
+ 
 # TODO: constants
 # STATUSES = ("SUC", "ERR", "TIM", "REJ")
 # MAX_PROOF_LENGTH = 20_000
