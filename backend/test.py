@@ -16,7 +16,7 @@ import traceback
 
 from database.database import conn
 from database.entry import Entry
-# from database.proof import Proof
+from database.proof import Proof
 
 PREFIX = "__test_"
 _counter = 0
@@ -147,7 +147,7 @@ def test_save_updates_instead_of_duplicating():
     e = make()
     old_id, before = e.id, count("entries")
     e.statement = "changed"
-    e.save()
+    e.update()
     assert e.id == old_id
     assert count("entries") == before
     assert Entry.get(old_id).statement == "changed"
@@ -166,15 +166,15 @@ def test_sql_injection_is_stored_as_plain_text():
 
 def test_find_by_name():
     e = make()
-    assert Entry.find_by_name(e.name).id == e.id
-    assert Entry.find_by_name(name()) is None
+    assert Entry.get_name(e.name).id == e.id
+    assert Entry.get_name(name()) is None
 
 
 def test_all_and_type_filter():
     ax, th = make("axiom"), make("theorem")
-    every = {e.id for e in Entry.all()}
+    every = {e.id for e in Entry.get_all()}
     assert {ax.id, th.id} <= every
-    axioms = Entry.all("axiom")
+    axioms = Entry.get_all("axiom")
     ids = {e.id for e in axioms}
     assert ax.id in ids and th.id not in ids
     assert all(e.type == "axiom" for e in axioms)
