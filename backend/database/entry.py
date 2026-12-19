@@ -1,9 +1,11 @@
-from database.database import conn
 import sqlite3
+
+from database.database import conn
 
 NAME_LEN = 100
 STATEMENT_LEN = 2000
 TYPES = ["theorem", "axiom"]
+
 
 class Entry:
     @staticmethod
@@ -45,7 +47,6 @@ class Entry:
 
         conn.commit()
 
-
     # TOSTRING
     def __str__(self):
         return f"{self.name} ({self.type})"
@@ -65,7 +66,6 @@ class Entry:
         if r is None:
             return None
 
-
         return Entry(r["name"], r["statement"], r["type"], r["id"])
 
     # GET_NAME: Finds the matching name
@@ -74,7 +74,10 @@ class Entry:
         if not isinstance(name, str):
             return None
 
-        r = conn.execute("SELECT id, name, statement, type FROM entries WHERE name = ?", (Entry._normalize(name),)).fetchone()
+        r = conn.execute(
+            "SELECT id, name, statement, type FROM entries WHERE name = ?",
+            (Entry._normalize(name),),
+        ).fetchone()
 
         if r is None:
             return None
@@ -98,7 +101,9 @@ class Entry:
 
     # UPDATE: Update the entry to the new values
     def update(self):
-        self.name, self.statement, self.type = self._verify(self.name, self.statement, self.type);
+        self.name, self.statement, self.type = self._verify(
+            self.name, self.statement, self.type
+        )
         try:
             c = conn.execute(
                 "UPDATE entries SET name = ?, statement = ?, type = ? WHERE id = ?",
