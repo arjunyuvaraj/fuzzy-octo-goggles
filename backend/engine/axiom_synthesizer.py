@@ -8,14 +8,7 @@ def axioms_text(entries):
 
 
 # AXIOM_VERIFICATION: Verify that all of the axioms work
-def axiom_verification(entries):
+def axiom_synthesizer(entries):
     haves = "\n  ".join(f"have := {name}" for name, _ in entries)
     theorem = f"theorem inconsistent : False := by\n  {haves}\n  first | grind | simp_all | solve_by_elim"
     return axioms_text(entries) + r"\sn" + theorem
-
-
-print("TESTINGGGG")
-print("verify axioms: ")
-ENTRIES = [("N", "Type"), ("one", "N"), ("two", "N"), ("add", "N → N → N")]
-print(run_lean(axioms_text(ENTRIES)))
-print(run_lean(axiom_verification(ENTRIES)))
