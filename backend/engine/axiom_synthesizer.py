@@ -16,8 +16,12 @@ def check_name(name):
 
 # AXIOM_TEXT: Given entries of type: [("A", "A"), ..., ("Z", "Z")] return the axioms
 def axioms_text(entries):
-    for name, _ in entries:
-        check_name(name)
+    for entry in entries:
+        if not isinstance(entry, tuple) or len(entry) != 2:
+            raise TypeError("Invalid type")
+        if not all(isinstance(part, str) for part in entry):
+            raise TypeError("Name and statement must both be strings")
+        check_name(entry[0])
     return "\n".join(f"axiom {name} : {kind}" for name, kind in entries)
 
 
@@ -29,6 +33,12 @@ def axiom_synthesizer(entries):
     return axioms + "\n\n" + theorem
 
 
-# AXIOM_VERIFICATION: Verify that all of the axioms work
+# AXIOM_VERIFIER: Find the first axiom that causes a contradiction
 def axiom_verifier(entries):
-    return run_lean(axiom_synthesizer(entries))
+    for i in range(1, len(entries) + 1):
+        o = run_lean(axiom_synthesizer(entries[:i]))
+        if o == "SUC":
+            return i - 1
+        if o == "SYS":
+            return "SYS"
+    return None
