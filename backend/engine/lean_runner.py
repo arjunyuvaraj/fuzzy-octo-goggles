@@ -7,8 +7,6 @@ from pathlib import Path
 SUCCESS, ERROR, TIMED_OUT, REJECT, SYSTEM = "SUC", "ERR", "TIM", "REJ", "SYS"
 LIMIT = 60
 
-# FUNCTIONS
-
 
 # VERIFY: Given a path, run the file and output its status
 def verify(path, with_output=False):

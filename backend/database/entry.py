@@ -4,7 +4,7 @@ import sqlite3
 from .database import conn
 
 NAME_LEN = 100
-STATEMENT_LEN = 2000
+DECLARATION_LEN = 2000
 TYPES = ["theorem", "axiom"]
 
 
@@ -14,24 +14,24 @@ class Entry:
         return name.lower().strip()
 
     @staticmethod
-    def _verify(name, statement, type):
+    def _verify(name, declaration, type):
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Name must be a valid string")
-        if not isinstance(statement, str) or not statement.strip():
-            raise ValueError("Statement must be a valid string")
+        if not isinstance(declaration, str) or not declaration.strip():
+            raise ValueError("Declaration must be a valid string")
         if type not in TYPES:
             raise ValueError(f"Type must be one of {TYPES}")
 
         if len(name.strip()) > NAME_LEN:
             raise ValueError(f"name is longer than {NAME_LEN} characters")
         # TODO: Delete plz
-        if len(statement) > STATEMENT_LEN:
-            raise ValueError(f"statement is longer than {STATEMENT_LEN} characters")
+        if len(declaration) > DECLARATION_LEN:
+            raise ValueError(f"statement is longer than {DECLARATION_LEN} characters")
 
-        return Entry._normalize(name), statement, type
+        return Entry._normalize(name), declaration, type
 
-    def __init__(self, name, statement, type, id=None):
-        self.name, self.statement, self.type = self._verify(name, statement, type)
+    def __init__(self, name, declaration, type, id=None):
+        self.name, self.declaration, self.type = self._verify(name, declaration, type)
 
         if id is not None:
             self.id = id
@@ -39,8 +39,8 @@ class Entry:
 
         try:
             c = conn.execute(
-                "INSERT INTO entries (name, statement, type) VALUES (?, ?, ?)",
-                (self.name, self.statement, self.type),
+                "INSERT INTO entries (name, declaration, type) VALUES (?, ?, ?)",
+                (self.name, self.declaration, self.type),
             )
         except sqlite3.IntegrityError:
             raise ValueError(f"An entry named '{self.name}' already exists")
@@ -68,7 +68,7 @@ class Entry:
         if r is None:
             return None
 
-        return Entry(r["name"], r["statement"], r["type"], r["id"])
+        return Entry(r["name"], r["declaration"], r["type"], r["id"])
 
     # GET_NAME: Finds the matching name
     @staticmethod
@@ -77,39 +77,39 @@ class Entry:
             return None
 
         r = conn.execute(
-            "SELECT id, name, statement, type FROM entries WHERE name = ?",
+            "SELECT id, name, declaration, type FROM entries WHERE name = ?",
             (Entry._normalize(name),),
         ).fetchone()
 
         if r is None:
             return None
 
-        return Entry(r["name"], r["statement"], r["type"], r["id"])
+        return Entry(r["name"], r["declaration"], r["type"], r["id"])
 
     # GET_ALL: Get all entries, or filter by type
     @staticmethod
     def get_all(type=None):
         if type is None:
             rows = conn.execute(
-                "SELECT id, name, statement, type FROM entries ORDER BY id"
+                "SELECT id, name, declaration, type FROM entries ORDER BY id"
             ).fetchall()
         else:
             rows = conn.execute(
-                "SELECT id, name, statement, type FROM entries WHERE type = ? ORDER BY id",
+                "SELECT id, name, declaration, type FROM entries WHERE type = ? ORDER BY id",
                 (type,),
             ).fetchall()
 
-        return [Entry(r["name"], r["statement"], r["type"], r["id"]) for r in rows]
+        return [Entry(r["name"], r["declaration"], r["type"], r["id"]) for r in rows]
 
     # UPDATE: Update the entry to the new values
     def update(self):
-        self.name, self.statement, self.type = self._verify(
-            self.name, self.statement, self.type
+        self.name, self.declaration, self.type = self._verify(
+            self.name, self.declaration, self.type
         )
         try:
             c = conn.execute(
-                "UPDATE entries SET name = ?, statement = ?, type = ? WHERE id = ?",
-                (self.name, self.statement, self.type, self.id),
+                "UPDATE entries SET name = ?, declaration = ?, type = ? WHERE id = ?",
+                (self.name, self.declaration, self.type, self.id),
             )
         except sqlite3.IntegrityError:
             raise ValueError(f"An entry named '{self.name}' already exists")
