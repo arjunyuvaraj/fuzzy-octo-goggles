@@ -1,7 +1,8 @@
 import sqlite3
+from pathlib import Path
 
 # DATABASE: Create
-conn = sqlite3.connect("database/database.db")
+conn = sqlite3.connect(Path(__file__).parent / "database.db")
 
 # DATABASE: State that we can use the row names
 conn.row_factory = sqlite3.Row

@@ -1,7 +1,7 @@
 # IMPORTS
 import re
 
-from lean_runner import run_lean
+from .lean_runner import run_lean
 
 # CONSTANTS
 THEOREM_NAME = "inconsistent"
@@ -41,4 +41,5 @@ def axiom_verifier(entries):
             return i - 1
         if o == "SYS":
             return "SYS"
+
     return None

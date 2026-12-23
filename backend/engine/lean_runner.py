@@ -11,30 +11,31 @@ LIMIT = 60
 
 
 # VERIFY: Given a path, run the file and output its status
-def verify(path):
+def verify(path, with_output=False):
     # TRY: Attempt to run the proof
     try:
         result = subprocess.run(
             ["lean", path], check=False, capture_output=True, text=True, timeout=LIMIT
         )
-
         output = result.stdout + result.stderr
 
         if result.returncode != 0:
-            return ERROR
+            status = ERROR
         elif "declaration uses" in output and "sorry" in output:
-            return REJECT
-
-        return SUCCESS
+            status = REJECT
+        else:
+            status = SUCCESS
 
     # EXCEPTIONS: In the event something bad happens
     except subprocess.TimeoutExpired:
-        return TIMED_OUT
+        status, output = TIMED_OUT, f"Lean timed out after {LIMIT} seconds."
 
     except FileNotFoundError as err:
-        print("System Error Occured")
+        print("System Error Occurred")
         print(err)
-        return SYSTEM
+        status, output = SYSTEM, str(err)
+
+    return (status, output) if with_output else status
 
 
 # RUN_LEAN: Given string 'src', validate if it runs

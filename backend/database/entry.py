@@ -1,6 +1,6 @@
 import sqlite3
 
-from database.database import conn
+from .database import conn
 
 NAME_LEN = 100
 STATEMENT_LEN = 2000
