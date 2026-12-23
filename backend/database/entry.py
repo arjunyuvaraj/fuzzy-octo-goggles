@@ -1,3 +1,4 @@
+# TODO: Change statement to formal_problem_declaration
 import sqlite3
 
 from .database import conn
@@ -23,6 +24,7 @@ class Entry:
 
         if len(name.strip()) > NAME_LEN:
             raise ValueError(f"name is longer than {NAME_LEN} characters")
+        # TODO: Delete plz
         if len(statement) > STATEMENT_LEN:
             raise ValueError(f"statement is longer than {STATEMENT_LEN} characters")
 
