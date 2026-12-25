@@ -5,8 +5,8 @@ import time
 from dotenv import load_dotenv
 from groq import Groq, RateLimitError
 
-from ..database.entry import Entry
 from .axiom_synthesizer import *
+from .database.entry import Entry
 from .lean_runner import *
 
 # SETUP
@@ -31,7 +31,7 @@ client = Groq()
 # SOLVE_PROOF: Solve the proof
 def solve_proof(goal, attempt=1, history=""):
     # Step 01: Generate the entries (all things we can assume to be true!)
-    pairs = [(e.name, e.statement) for e in Entry.get_all()]
+    pairs = [(e.name, e.declaration) for e in Entry.get_all()]
     entries = axioms_text(pairs)
 
     # Step 02: Set up the message
@@ -79,7 +79,7 @@ def clean(reply):
 def create_proof(goal=None):
     choose_goal(goal)
 
-    entries = axioms_text([(e.name, e.statement) for e in Entry.get_all()])
+    entries = axioms_text([(e.name, e.declaration) for e in Entry.get_all()])
 
     history = ""
     for attempt in range(1, len(EFFORTS) + 1):
